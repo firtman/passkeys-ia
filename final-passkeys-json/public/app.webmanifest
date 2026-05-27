@@ -1,0 +1,10 @@
+{
+  "name": "Codemia Passkeys Workshop",
+  "short_name": "Passkeys",
+  "theme_color": "#ffffff",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "start_url": "/",
+  "scope": "/",
+  "description": "Workshop demo for upgrading classic authentication with passkeys."
+}

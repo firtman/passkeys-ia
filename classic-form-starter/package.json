@@ -1,0 +1,23 @@
+{
+  "name": "codemia-classic-auth-starter",
+  "version": "1.0.0",
+  "description": "Workshop starter: classic email/password auth before passkey upgrade.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --ignore db.json server.js",
+    "check": "node --check server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "lowdb": "^5.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

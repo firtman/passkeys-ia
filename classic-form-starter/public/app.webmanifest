@@ -1,0 +1,10 @@
+{
+  "name": "Codemia Classic Auth Starter",
+  "short_name": "ClassicAuth",
+  "theme_color": "#ffffff",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "start_url": "/",
+  "scope": "/",
+  "description": "Classic authentication starter for the Codemia passkeys workshop."
+}

@@ -1,0 +1,3 @@
+display_name: Passkeys Implementation
+short_description: Add or review WebAuthn/passkeys without breaking auth identity binding.
+default_prompt: Add passkeys to this existing auth flow. First inspect the current registration, login, session, and data model, then propose the minimal safe implementation plan before editing.

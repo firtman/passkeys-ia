@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codemia Passkeys Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="app.webmanifest">
+  <script src="/vendor/simplewebauthn-browser.js"></script>
+  <script src="scripts/app.js" type="module"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand navlink" href="/">codemia<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a class="navlink" href="/">Home</a>
+      <a class="navlink" href="/login">Login</a>
+      <a class="navlink" href="/account">Account</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page hero" id="home">
+      <p class="eyebrow">Workshop Autenticacion con Passkeys</p>
+      <h1>Classic login, upgraded with passkeys.</h1>
+      <p class="lede">A small Express app for learning the WebAuthn flow with AI coding assistants. The database is intentionally a readable JSON file.</p>
+      <div class="actions logged_out">
+        <a class="button primary navlink" href="/register">Create account</a>
+        <a class="button secondary navlink" href="/login">Log in</a>
+      </div>
+      <div class="panel logged_in">
+        <p>Signed in as <strong class="account_name"></strong>.</p>
+        <a class="navlink inline" href="/account">Open account</a>
+      </div>
+    </section>
+
+    <section class="page" id="register">
+      <p class="eyebrow">Step 1</p>
+      <h1>Create a classic account.</h1>
+      <form id="formRegister" onsubmit="Auth.register(event)">
+        <label for="register_name">Name</label>
+        <input id="register_name" placeholder="Ada Lovelace" required autocomplete="name">
+
+        <label for="register_email">Email</label>
+        <input id="register_email" placeholder="ada@example.com" required type="email" autocomplete="username">
+
+        <label for="register_password">Password</label>
+        <input id="register_password" required type="password" autocomplete="new-password">
+
+        <button class="primary" type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section class="page" id="login">
+      <p class="eyebrow">Step 2</p>
+      <h1>Log in with password or passkey.</h1>
+      <form id="formLogin" onsubmit="Auth.login(event)">
+        <label for="login_email">Email</label>
+        <input id="login_email" placeholder="ada@example.com" required type="email" autocomplete="username webauthn">
+
+        <section id="login_section_password" hidden>
+          <label for="login_password">Password</label>
+          <input id="login_password" type="password" autocomplete="current-password">
+        </section>
+
+        <section class="inline-action" id="login_section_passkey" hidden>
+          <button class="secondary" type="button" onclick="Auth.passkeyLogin()">Use passkey</button>
+        </section>
+
+        <button class="primary" type="submit">Continue</button>
+        <p><a class="navlink inline" href="/register">Register a new account instead</a></p>
+      </form>
+    </section>
+
+    <section class="page" id="account">
+      <p class="eyebrow">Step 3</p>
+      <h1>Account security.</h1>
+      <dl class="details">
+        <dt>Name</dt>
+        <dd class="account_name"></dd>
+        <dt>Email</dt>
+        <dd class="account_username"></dd>
+        <dt>Passkeys</dt>
+        <dd class="passkey_count"></dd>
+      </dl>
+      <div class="actions">
+        <button class="primary" onclick="Auth.addPasskey()">Register a passkey</button>
+        <button class="secondary" onclick="Auth.logout()">Log out</button>
+      </div>
+      <p class="note">Open <code>db.json</code> while using the app to inspect users, challenges, counters, transports, and stored public keys.</p>
+    </section>
+  </main>
+</body>
+</html>

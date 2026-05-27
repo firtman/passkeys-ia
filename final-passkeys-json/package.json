@@ -1,0 +1,25 @@
+{
+  "name": "codemia-passkeys-final-json",
+  "version": "1.0.0",
+  "description": "Workshop final sample: classic login upgraded with passkeys using an intentionally simple JSON database.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --ignore db.json server.js",
+    "check": "node --check server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/server": "^13.1.1",
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "lowdb": "^5.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
